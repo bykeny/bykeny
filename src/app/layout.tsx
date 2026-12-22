@@ -35,11 +35,20 @@ export const metadata: Metadata = {
     title: `${portfolio.name} - ${portfolio.role} (.NET & TypeScript)`,
     description: portfolio.seoDescription,
     siteName: `${portfolio.name} Portfolio`,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${portfolio.name} - ${portfolio.role} · ${portfolio.roleEmphasis} · University of Tartu · Estonia`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${portfolio.name} - ${portfolio.role} (.NET & TypeScript)`,
     description: portfolio.seoDescription,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

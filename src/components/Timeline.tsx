@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap } from "lucide-react";
+import { Award, Briefcase, GraduationCap } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 
@@ -123,6 +123,41 @@ export function Timeline() {
                 </li>
               ))}
             </ol>
+
+            {/* Certifications */}
+            {portfolio.certifications.length > 0 && (
+              <div className="mt-10">
+                <div className="mb-4 flex items-center gap-2.5">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface text-accent">
+                    <Award className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                    Certifications
+                  </h3>
+                </div>
+
+                <ul className="space-y-3">
+                  {portfolio.certifications.map((cert) => (
+                    <li
+                      key={cert.id}
+                      className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/40"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h4 className="text-base font-semibold text-foreground">
+                          {cert.title}
+                        </h4>
+                        <span className="font-mono text-xs text-muted">
+                          {cert.date}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm font-medium text-accent">
+                        {cert.issuer}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </Reveal>
         </div>
       </div>

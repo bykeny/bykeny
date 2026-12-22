@@ -1,6 +1,14 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ExternalLink, Github, Gitlab, Info, Lock } from "lucide-react";
 import { portfolio, type ProjectBadgeTone } from "@/data/portfolio";
+import { ProjectScreenshot } from "./ProjectScreenshot";
 import { Reveal } from "./Reveal";
+
+function hasPublicAsset(src: string): boolean {
+  const relative = src.replace(/^\/+/, "");
+  return fs.existsSync(path.join(process.cwd(), "public", relative));
+}
 
 const badgeStyles: Record<ProjectBadgeTone, string> = {
   live: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
@@ -48,6 +56,14 @@ export function Projects() {
             >
               <article className="group flex w-full flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-accent/40 hover:bg-surface-hover/50">
                 <div>
+                  {project.screenshot &&
+                    hasPublicAsset(project.screenshot.src) && (
+                      <ProjectScreenshot
+                        src={project.screenshot.src}
+                        alt={project.screenshot.alt}
+                      />
+                    )}
+
                   {/* Header row */}
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>

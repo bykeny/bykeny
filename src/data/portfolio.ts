@@ -5,6 +5,11 @@ export interface NavLink {
 
 export type ProjectBadgeTone = "live" | "progress" | "hackathon" | "private";
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -22,6 +27,7 @@ export interface ProjectItem {
   liveUrl?: string;
   demoNote?: string;
   isPrivate?: boolean;
+  screenshot?: ProjectScreenshot;
 }
 
 export interface ExperienceItem {
@@ -40,6 +46,13 @@ export interface EducationItem {
   location: string;
   period: string;
   details: string[];
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
 }
 
 export type SkillCategoryIcon =
@@ -88,6 +101,7 @@ export interface PortfolioData {
   projects: ProjectItem[];
   experience: ExperienceItem[];
   education: EducationItem[];
+  certifications: CertificationItem[];
   skills: SkillCategory[];
   contactMessage: string;
 }
@@ -102,7 +116,7 @@ export const portfolio: PortfolioData = {
   availability: "MSc @ University of Tartu · Open to junior .NET, full-stack & product roles",
   location: "Tartu / Tallinn, Estonia · Open to remote",
   workAuthorization: "Full right to work in Estonia",
-  languages: "English (fluent), Russian (fluent)",
+  languages: "English (fluent), Russian (fluent), Estonian (A1, basic)",
   email: "kenanramaznov@gmail.com",
   github: "https://github.com/bykeny",
   linkedin: "https://www.linkedin.com/in/kananramazanov",
@@ -137,7 +151,7 @@ export const portfolio: PortfolioData = {
   quickFacts: [
     { label: "Location", value: "Tartu / Tallinn, Estonia · Open to remote" },
     { label: "Work rights", value: "Full right to work in Estonia" },
-    { label: "Languages", value: "English (fluent), Russian (fluent)" },
+    { label: "Languages", value: "English (fluent), Russian (fluent), Estonian (A1, basic)" },
     { label: "Degree", value: "MSc Software Engineering (2025-2027)" },
   ],
   currentlyWorkingOn: [
@@ -181,6 +195,10 @@ export const portfolio: PortfolioData = {
       ],
       githubUrl: "https://github.com/bykeny/payrun",
       liveUrl: "https://payrun.onrender.com",
+      screenshot: {
+        src: "/projects/payrun.png",
+        alt: "PayRun cross-border payroll approval tool interface showing monthly payroll workflow",
+      },
     },
     {
       id: "tiltguard",
@@ -231,6 +249,10 @@ export const portfolio: PortfolioData = {
       liveUrl: "https://allowance-g8sh.onrender.com/",
       demoNote:
         "Runs in sandbox mode on a free Render instance - allow ~1 min to wake up.",
+      screenshot: {
+        src: "/projects/allowance.png",
+        alt: "Allowance AI agent spending policy engine and PayPal approval interface",
+      },
     },
     {
       id: "escape-the-maze",
@@ -249,6 +271,10 @@ export const portfolio: PortfolioData = {
       tech: ["TypeScript", "WebGL 2.0", "GLSL ES 3.0", "Vite", "GitLab CI/CD"],
       gitlabUrl: "https://gitlab.com/RizvanMammadzada/escape-the-maze",
       liveUrl: "https://escape-the-maze-3edf52.gitlab.io/",
+      screenshot: {
+        src: "/projects/escape-the-maze.png",
+        alt: "Escape the Maze top-down 2D WebGL2 car driving game with directional headlight lighting",
+      },
     },
     {
       id: "streakly",
@@ -346,6 +372,14 @@ export const portfolio: PortfolioData = {
       details: [
         "Founded and led the university IT Club; ran backend development and SQL workshops for 40+ students.",
       ],
+    },
+  ],
+  certifications: [
+    {
+      id: "microsoft-csharp",
+      title: "Foundational C# with Microsoft",
+      issuer: "freeCodeCamp",
+      date: "Sep 2024",
     },
   ],
   skills: [
