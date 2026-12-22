@@ -18,6 +18,7 @@ export interface ProjectItem {
   highlights: string[];
   tech: string[];
   githubUrl?: string;
+  gitlabUrl?: string;
   liveUrl?: string;
   demoNote?: string;
   isPrivate?: boolean;
@@ -230,6 +231,24 @@ export const portfolio: PortfolioData = {
       liveUrl: "https://allowance-g8sh.onrender.com/",
       demoNote:
         "Runs in sandbox mode on a free Render instance - allow ~1 min to wake up.",
+    },
+    {
+      id: "escape-the-maze",
+      title: "Escape the Maze",
+      subtitle: "2D WebGL2 maze driving game (Computer Graphics Project, Univ. of Tartu)",
+      year: "2026",
+      badge: { label: "Live Demo", tone: "live" },
+      description:
+        "Collaborative top-down 2D maze driving and survival game built from first principles with TypeScript, raw WebGL 2.0, custom GLSL ES 3.0 shaders, and Vite - engineered completely without third-party game engines.",
+      highlights: [
+        "Custom batched WebGL2 quad renderer using 2 draw calls per frame (static arena buffer + dynamic moving-entity batch) with 2D orthographic camera",
+        "Lights-out spatial memory mechanic powered by custom GLSL directional headlight spotlight shaders, fuel depletion, and wall-impact damage",
+        "60 Hz fixed-timestep kinematic physics loop, circle-to-AABB grid collision response, and procedural maze generation",
+        "Automated GitLab CI/CD pipeline validating merge requests and deploying builds to GitLab Pages",
+      ],
+      tech: ["TypeScript", "WebGL 2.0", "GLSL ES 3.0", "Vite", "GitLab CI/CD"],
+      gitlabUrl: "https://gitlab.com/RizvanMammadzada/escape-the-maze",
+      liveUrl: "https://escape-the-maze-3edf52.gitlab.io/",
     },
     {
       id: "streakly",

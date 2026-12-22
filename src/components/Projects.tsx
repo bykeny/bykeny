@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Info, Lock } from "lucide-react";
+import { ExternalLink, Github, Gitlab, Info, Lock } from "lucide-react";
 import { portfolio, type ProjectBadgeTone } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 
@@ -137,6 +137,18 @@ export function Projects() {
                       </a>
                     )}
 
+                    {project.gitlabUrl && (
+                      <a
+                        href={project.gitlabUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground transition-colors hover:text-accent"
+                      >
+                        <Gitlab className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Source Code (GitLab)</span>
+                      </a>
+                    )}
+
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
@@ -154,6 +166,7 @@ export function Projects() {
 
                     {project.isPrivate &&
                       !project.githubUrl &&
+                      !project.gitlabUrl &&
                       !project.liveUrl && (
                         <span className="inline-flex items-center gap-1.5 text-xs text-muted">
                           <Lock className="h-3.5 w-3.5" aria-hidden="true" />
