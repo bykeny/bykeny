@@ -155,6 +155,7 @@ export const portfolio: PortfolioData = {
     { label: "Degree", value: "MSc Software Engineering (2025-2027)" },
   ],
   currentlyWorkingOn: [
+    "Expanding FieldDesk (AI hardware support inbox in .NET 10, pgvector, React, and Gemini) beyond its working MVP",
     "Building TiltGuard toward its first release",
     "Selecting and starting my MSc thesis at the University of Tartu",
     "Developing an AI agent auditability PoC for real university project clients",
@@ -225,6 +226,38 @@ export const portfolio: PortfolioData = {
         "GitHub Actions",
       ],
       githubUrl: "https://github.com/bykeny/TiltGuard",
+    },
+    {
+      id: "fielddesk",
+      title: "FieldDesk",
+      subtitle: "AI support agent with human-in-the-loop approval",
+      year: "2026",
+      description:
+        "AI support inbox for hardware teams that diagnoses vehicle-tracker tickets using live device status and hybrid search, then drafts cited replies or guarded reset proposals for human approval.",
+      highlights: [
+        "Hybrid search scoped per device model combining exact error-code boosts (3x weight), PostgreSQL full-text search, and pgvector embeddings to draft replies citing the product manual",
+        "Approval flow for destructive device resets preventing duplicate resets after double-clicks (409 conflict), crashes, and timeouts, with code-enforced guardrails and automated tests",
+        "Four structured outcomes (cited draft, clarifying question, reset proposal with data-loss preview, or human handover) with interactive source citations in the React UI",
+        "Evaluation suite with pass/fail gates (retrieval eval in CI + 10-scenario agent eval passing 10/10 with zero unsafe actions) and container-backed .NET + React tests",
+      ],
+      tech: [
+        ".NET 10",
+        "C#",
+        "ASP.NET Core",
+        "EF Core",
+        "PostgreSQL",
+        "pgvector",
+        "React",
+        "TypeScript",
+        "Gemini",
+        "Docker",
+        "GitHub Actions",
+      ],
+      githubUrl: "https://github.com/bykeny/fielddesk",
+      screenshot: {
+        src: "/projects/fielddesk.png",
+        alt: "FieldDesk AI support inbox showing a ticket draft with interactive citations linking back to the product manual and live device status",
+      },
     },
     {
       id: "allowance",
@@ -428,6 +461,7 @@ export const portfolio: PortfolioData = {
       icon: "database",
       items: [
         "PostgreSQL",
+        "pgvector",
         "SQL Server",
         "Drizzle ORM",
         "Transactions",

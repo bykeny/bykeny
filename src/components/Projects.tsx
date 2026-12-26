@@ -64,34 +64,35 @@ export function Projects() {
                       />
                     )}
 
-                  {/* Header row */}
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-semibold tracking-tight text-foreground group-hover:text-accent transition-colors">
+                  {/* Header */}
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="min-w-0 text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">
                         {project.title}
                       </h3>
-                      <p className="mt-0.5 text-sm text-muted">
-                        {project.subtitle}
-                      </p>
+
+                      <div className="flex shrink-0 items-center gap-2 pt-0.5">
+                        {project.badge && (
+                          <span
+                            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                              badgeStyles[project.badge.tone]
+                            }`}
+                          >
+                            {project.badge.tone === "private" && (
+                              <Lock className="h-3 w-3" aria-hidden="true" />
+                            )}
+                            {project.badge.label}
+                          </span>
+                        )}
+                        <span className="whitespace-nowrap font-mono text-xs text-muted">
+                          {project.year}
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
-                      {project.badge && (
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
-                            badgeStyles[project.badge.tone]
-                          }`}
-                        >
-                          {project.badge.tone === "private" && (
-                            <Lock className="h-3 w-3" aria-hidden="true" />
-                          )}
-                          {project.badge.label}
-                        </span>
-                      )}
-                      <span className="font-mono text-xs text-muted">
-                        {project.year}
-                      </span>
-                    </div>
+                    <p className="mt-1 text-sm text-muted">
+                      {project.subtitle}
+                    </p>
                   </div>
 
                   {/* Description */}
