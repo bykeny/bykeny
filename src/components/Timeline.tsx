@@ -35,9 +35,9 @@ export function Timeline() {
                 <li key={item.id} className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-background"
+                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-background shadow-[0_0_0_4px_var(--accent-soft)]"
                   />
-                  <div className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/40">
+                  <div className="card-interactive rounded-2xl border border-border bg-surface p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h4 className="text-base font-semibold text-foreground">
                         {item.role}
@@ -88,9 +88,9 @@ export function Timeline() {
                 <li key={item.id} className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-background"
+                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-background shadow-[0_0_0_4px_var(--accent-soft)]"
                   />
-                  <div className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/40">
+                  <div className="card-interactive rounded-2xl border border-border bg-surface p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h4 className="text-base font-semibold text-foreground">
                         {item.degree}
@@ -140,7 +140,7 @@ export function Timeline() {
                   {portfolio.certifications.map((cert) => (
                     <li
                       key={cert.id}
-                      className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/40"
+                      className="card-interactive rounded-2xl border border-border bg-surface p-5"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h4 className="text-base font-semibold text-foreground">

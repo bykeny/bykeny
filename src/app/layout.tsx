@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { MotionProvider } from "@/components/MotionProvider";
 import { portfolio } from "@/data/portfolio";
 
 const themeInitScript = `
@@ -13,6 +14,15 @@ const themeInitScript = `
       document.documentElement.classList.remove('dark');
     } else {
       document.documentElement.classList.add('dark');
+    }
+    var m = localStorage.getItem('portfolio-motion');
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (m === 'paused' || (m !== 'enabled' && rm)) {
+      document.documentElement.classList.add('motion-paused');
+      document.documentElement.classList.remove('motion-enabled');
+    } else {
+      document.documentElement.classList.remove('motion-paused');
+      document.documentElement.classList.add('motion-enabled');
     }
   } catch (e) {}
 })();
@@ -123,7 +133,9 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useMotion } from "./MotionProvider";
 
 interface RevealProps {
   children: ReactNode;
@@ -10,14 +11,12 @@ interface RevealProps {
 
 export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const { motionPaused, mounted } = useMotion();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
+    if (!mounted) return;
+    if (motionPaused) {
       setVisible(true);
       return;
     }
@@ -39,13 +38,19 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [motionPaused, mounted]);
+
+  const show = motionPaused || visible;
 
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
+      className={`reveal ${show ? "is-visible" : ""} ${className}`}
+      style={
+        !motionPaused && delayMs > 0
+          ? { transitionDelay: `${delayMs}ms` }
+          : undefined
+      }
     >
       {children}
     </div>

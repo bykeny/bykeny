@@ -10,6 +10,19 @@ export interface ProjectScreenshot {
   alt: string;
 }
 
+export type ProjectBannerKind =
+  | "payrun"
+  | "tiltguard"
+  | "fielddesk"
+  | "allowance"
+  | "maze";
+
+export interface ProjectBannerData {
+  kind: ProjectBannerKind;
+  label: string;
+  metric: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -28,6 +41,7 @@ export interface ProjectItem {
   demoNote?: string;
   isPrivate?: boolean;
   screenshot?: ProjectScreenshot;
+  banner?: ProjectBannerData;
 }
 
 export interface ExperienceItem {
@@ -200,6 +214,11 @@ export const portfolio: PortfolioData = {
         src: "/projects/payrun.png",
         alt: "PayRun cross-border payroll approval tool interface showing monthly payroll workflow",
       },
+      banner: {
+        kind: "payrun",
+        label: "Workflow State Machine",
+        metric: "100+ CI Tests · Playwright",
+      },
     },
     {
       id: "tiltguard",
@@ -226,6 +245,11 @@ export const portfolio: PortfolioData = {
         "GitHub Actions",
       ],
       githubUrl: "https://github.com/bykeny/TiltGuard",
+      banner: {
+        kind: "tiltguard",
+        label: "Server-Enforced Cooldowns",
+        metric: "423 Locked · SignalR",
+      },
     },
     {
       id: "fielddesk",
@@ -258,6 +282,11 @@ export const portfolio: PortfolioData = {
         src: "/projects/fielddesk.png",
         alt: "FieldDesk AI support inbox showing a ticket draft with interactive citations linking back to the product manual and live device status",
       },
+      banner: {
+        kind: "fielddesk",
+        label: "Hybrid Manual Retrieval",
+        metric: "10/10 Eval · pgvector",
+      },
     },
     {
       id: "allowance",
@@ -286,6 +315,11 @@ export const portfolio: PortfolioData = {
         src: "/projects/allowance.png",
         alt: "Allowance AI agent spending policy engine and PayPal approval interface",
       },
+      banner: {
+        kind: "allowance",
+        label: "Deterministic Policy Engine",
+        metric: "Allow · Escalate · Deny",
+      },
     },
     {
       id: "escape-the-maze",
@@ -307,6 +341,11 @@ export const portfolio: PortfolioData = {
       screenshot: {
         src: "/projects/escape-the-maze.png",
         alt: "Escape the Maze top-down 2D WebGL2 car driving game with directional headlight lighting",
+      },
+      banner: {
+        kind: "maze",
+        label: "Raw WebGL 2.0 Pipeline",
+        metric: "2 Draw Calls · 60 Hz",
       },
     },
     {

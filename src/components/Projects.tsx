@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ExternalLink, Github, Gitlab, Info, Lock } from "lucide-react";
 import { portfolio, type ProjectBadgeTone } from "@/data/portfolio";
+import { ProjectBanner } from "./ProjectBanner";
 import { ProjectScreenshot } from "./ProjectScreenshot";
 import { Reveal } from "./Reveal";
 
@@ -54,19 +55,25 @@ export function Projects() {
               delayMs={Math.min(index * 60, 240)}
               className="flex"
             >
-              <article className="group flex w-full flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-accent/40 hover:bg-surface-hover/50">
+              <article className="card-interactive group flex w-full flex-col justify-between rounded-2xl border border-border bg-surface p-6">
                 <div>
                   {project.screenshot &&
-                    hasPublicAsset(project.screenshot.src) && (
-                      <ProjectScreenshot
-                        src={project.screenshot.src}
-                        alt={project.screenshot.alt}
-                      />
-                    )}
+                  hasPublicAsset(project.screenshot.src) ? (
+                    <ProjectScreenshot
+                      src={project.screenshot.src}
+                      alt={project.screenshot.alt}
+                    />
+                  ) : project.banner ? (
+                    <ProjectBanner
+                      kind={project.banner.kind}
+                      label={project.banner.label}
+                      metric={project.banner.metric}
+                    />
+                  ) : null}
 
                   {/* Header */}
                   <div>
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1.5 sm:flex-nowrap">
                       <h3 className="min-w-0 text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">
                         {project.title}
                       </h3>

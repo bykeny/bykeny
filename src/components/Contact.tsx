@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Github, Linkedin, Mail } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
+import { RippleLink } from "./RippleLink";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -54,13 +55,27 @@ export function Contact() {
     <section id="contact" className="scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="rounded-2xl border border-border bg-surface p-8 sm:p-12">
-            <div className="max-w-2xl">
+          <div className="contact-banner relative overflow-hidden rounded-3xl border border-accent/30 p-8 sm:p-12">
+            {/* Subtle blue tech grid */}
+            <div
+              aria-hidden="true"
+              className="bg-tech-grid pointer-events-none absolute inset-0 opacity-65"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-25 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle, var(--accent) 0%, transparent 70%)",
+              }}
+            />
+
+            <div className="relative z-10 max-w-2xl">
               <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
                 05 / Contact
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Get in touch
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+                Let&apos;s build something reliable.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted">
                 {portfolio.contactMessage}
@@ -72,10 +87,10 @@ export function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={`Copy email address ${portfolio.email}`}
-                  className="inline-flex h-12 cursor-pointer items-center justify-between gap-3 rounded-md border border-border bg-background px-4 font-mono text-sm text-foreground transition-colors hover:border-accent/60 hover:bg-surface-hover sm:justify-start"
+                  className="inline-flex h-12 cursor-pointer items-center justify-between gap-3 rounded-full border border-border bg-surface/90 px-5 font-mono text-sm text-foreground backdrop-blur-sm transition-colors hover:border-accent/60 hover:bg-surface sm:justify-start"
                 >
                   <span>{portfolio.email}</span>
-                  <span className="inline-flex items-center gap-1.5 rounded border border-border bg-surface px-2 py-0.5 font-sans text-xs font-medium text-muted">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-0.5 font-sans text-xs font-medium text-muted">
                     {copied ? (
                       <>
                         <Check
@@ -95,13 +110,13 @@ export function Contact() {
                   </span>
                 </button>
 
-                <a
+                <RippleLink
                   href={`mailto:${portfolio.email}`}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:text-slate-950"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>Send Email</span>
-                </a>
+                </RippleLink>
               </div>
 
               {/* Social links */}
@@ -110,7 +125,7 @@ export function Contact() {
                   href={portfolio.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-surface/85 px-4 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:border-accent/50 hover:text-accent"
                 >
                   <Linkedin className="h-4 w-4" aria-hidden="true" />
                   <span>LinkedIn</span>
@@ -119,7 +134,7 @@ export function Contact() {
                   href={portfolio.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-surface/85 px-4 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:border-accent/50 hover:text-accent"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   <span>GitHub</span>
@@ -134,10 +149,8 @@ export function Contact() {
       <div
         role="status"
         aria-live="polite"
-        className={`pointer-events-none fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-surface px-4 py-2.5 text-sm font-medium text-foreground shadow-lg transition-all duration-200 ${
-          copied
-            ? "translate-y-0 opacity-100"
-            : "translate-y-3 opacity-0"
+        className={`pointer-events-none fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full border border-emerald-500/30 bg-surface px-4 py-2.5 text-sm font-medium text-foreground shadow-lg transition-all duration-200 ${
+          copied ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
         }`}
       >
         <Check className="h-4 w-4 text-emerald-500" aria-hidden="true" />
